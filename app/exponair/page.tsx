@@ -63,7 +63,7 @@ export default async function ExponairPage() {
   }
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "EventPlanner",
+    "@type": "Organization",
     "@id": "https://e-commerce-bhs.vercel.app/exponair#business",
     "name": "Exponair Events Management Limited",
     "url": "https://e-commerce-bhs.vercel.app/exponair",
@@ -72,11 +72,6 @@ export default async function ExponairPage() {
       { "@type": "City", "name": "Lagos" },
       { "@type": "Country", "name": "Nigeria" }
     ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lagos",
-      "addressCountry": "NG"
-    },
     "knowsAbout": [
       "Event planning in Lagos",
       "Kiddies party planning",
@@ -86,7 +81,17 @@ export default async function ExponairPage() {
       "Corporate event planning",
       "Event styling and rentals"
     ],
-    "priceRange": "Contact for a quote"
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Event planning services",
+      "itemListElement": [
+        { "@type": "OfferCatalog", "name": "Kiddies and children's birthday parties" },
+        { "@type": "OfferCatalog", "name": "Adult birthday celebrations" },
+        { "@type": "OfferCatalog", "name": "Wedding and proposal planning" },
+        { "@type": "OfferCatalog", "name": "Corporate events and brand experiences" },
+        { "@type": "OfferCatalog", "name": "Event styling and rentals" }
+      ]
+    }
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
