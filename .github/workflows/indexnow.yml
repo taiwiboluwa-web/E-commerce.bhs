@@ -1,0 +1,25 @@
+name: Notify search engines with IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "public/**"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Allow production deployment to start
+        run: sleep 120
+      - name: Submit public storefront URLs to IndexNow
+        env:
+          INDEXNOW_KEY: bhs-exponair-2026-seo-key-8f31a4c2
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            --data "$(jq -n --arg host 'e-commerce-bhs.vercel.app' --arg key "$INDEXNOW_KEY" --arg keyLocation "https://e-commerce-bhs.vercel.app/$INDEXNOW_KEY.txt" --argjson urls '["https://e-commerce-bhs.vercel.app/","https://e-commerce-bhs.vercel.app/exponair","https://e-commerce-bhs.vercel.app/storefronts"]' '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urls}')"
