@@ -91,10 +91,15 @@ export async function PATCH(req: NextRequest) {
 
       // Remove stored originals and generated derivatives first. If object storage fails,
       // keep the tenant and its database records intact so deletion can be retried safely.
-      const assets = await sql.query(
+      const assetRows = await sql.query(
         "WITH tenant_context AS MATERIALIZED (SELECT set_config('app.tenant_id',$1,true)) SELECT a.original_object_key,a.optimized_manifest FROM tenant_context CROSS JOIN public.media_assets a WHERE a.tenant_id=$1::uuid",
         [id]
       );
+      // Explicitly project the selected columns into the cleanup helper's contract.
+      const assets = assetRows.map((asset) => ({
+        original_object_key: asset.original_object_key as string | null,
+        optimized_manifest: asset.optimized_manifest as unknown,
+      }));
       await deleteTenantMediaObjects(assets);
 
       // Purge dependent records in FK-safe order, then the tenant itself.
