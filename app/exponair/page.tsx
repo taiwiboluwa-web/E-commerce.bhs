@@ -61,5 +61,35 @@ export default async function ExponairPage() {
       }
     }
   }
-  return <ExponairStorefront />;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "EventPlanner",
+    "@id": "https://e-commerce-bhs.vercel.app/exponair#business",
+    "name": "Exponair Events Management Limited",
+    "url": "https://e-commerce-bhs.vercel.app/exponair",
+    "description": "Event planning and management in Lagos, Nigeria, including kiddies' parties, children's birthday celebrations, adult celebrations, weddings, corporate events, event styling and rentals.",
+    "areaServed": [
+      { "@type": "City", "name": "Lagos" },
+      { "@type": "Country", "name": "Nigeria" }
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lagos",
+      "addressCountry": "NG"
+    },
+    "knowsAbout": [
+      "Event planning in Lagos",
+      "Kiddies party planning",
+      "Children's birthday parties",
+      "Birthday party planning",
+      "Wedding planning",
+      "Corporate event planning",
+      "Event styling and rentals"
+    ],
+    "priceRange": "Contact for a quote"
+  };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+    <ExponairStorefront />
+  </>;
 }
