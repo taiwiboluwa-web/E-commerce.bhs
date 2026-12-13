@@ -5,32 +5,64 @@ import ExponairStorefront from "../../store/[slug]/exponair-storefront";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://e-commerce-bhs.vercel.app"),
-  title: "Exponair Events | Thoughtfully Planned. Beautifully Celebrated.",
-  description: "Explore Exponair's event services, packages, gallery, reviews and booking information in Lagos, Nigeria.",
-  alternates: { canonical: "https://e-commerce-bhs.vercel.app/exponair" },
-  openGraph: {
-    siteName: "Exponair Events Management Limited",
-    title: "Exponair Events | Passionately Bringing Events to Life",
-    description: "Kiddies' parties, social celebrations, weddings, corporate events and event rentals in Lagos.",
-    url: "https://e-commerce-bhs.vercel.app/exponair",
-    type: "website",
-    locale: "en_NG",
-    images: [{
-      url: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image?v=20261114-2",
-      width: 1200,
-      height: 630,
-      type: "image/png",
-      alt: "Exponair Events Management Limited logo and brand identity",
-    }],
+const sectionMetadata: Record<string, { title: string; description: string }> = {
+  services: {
+    title: "Event Planning Services in Lagos | Exponair",
+    description: "Explore Exponair's event planning services in Lagos: kiddies' parties, children's birthdays, adult celebrations, weddings, corporate events, styling and rentals.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Exponair Events | Passionately Bringing Events to Life",
-    images: ["https://e-commerce-bhs.vercel.app/exponair/opengraph-image?v=20261114-2"],
+  packages: {
+    title: "Event Planning Packages in Lagos | Exponair",
+    description: "Compare Exponair event planning packages for children's parties, birthdays and celebrations in Lagos. Request a tailored quotation for your event.",
+  },
+  gallery: {
+    title: "Event Decoration & Party Gallery in Lagos | Exponair",
+    description: "Explore event styling, kiddies' party ideas and celebration inspiration from Exponair Events Management Limited in Lagos.",
+  },
+  faqs: {
+    title: "Event Planning FAQs | Exponair Events Lagos",
+    description: "Answers about Exponair event planning, bookings, deposits, packages, rentals and service areas in Lagos, Nigeria.",
+  },
+  booking: {
+    title: "Book an Event Planner in Lagos | Exponair",
+    description: "Start planning a birthday, kiddies' party, wedding or corporate event with Exponair Events Management Limited in Lagos.",
+  },
+  terms: {
+    title: "Booking Terms & Conditions | Exponair Events",
+    description: "Review Exponair's event booking, payment, date-change and service terms before confirming your event.",
+  },
+  reviews: {
+    title: "Client Reviews | Exponair Events Management Lagos",
+    description: "Read client experiences and reviews of Exponair's event planning, children's parties and celebrations in Lagos.",
   },
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
+  const { section } = await params;
+  const details = sectionMetadata[section];
+  if (!details) return {};
+  const url = `https://e-commerce-bhs.vercel.app/exponair/${section}`;
+  return {
+    metadataBase: new URL("https://e-commerce-bhs.vercel.app"),
+    title: details.title,
+    description: details.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "en_NG",
+      siteName: "Exponair Events Management Limited",
+      title: details.title,
+      description: details.description,
+      url,
+      images: ["/exponair/opengraph-image"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: details.title,
+      description: details.description,
+      images: ["/exponair/opengraph-image"],
+    },
+  };
+}
 
 const pages: Record<string, "services" | "packages" | "gallery" | "faqs" | "booking" | "terms" | "reviews"> = {
   services: "services",
