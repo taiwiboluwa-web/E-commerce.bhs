@@ -22,4 +22,15 @@ jobs:
           curl --fail-with-body --silent --show-error \
             -H "Content-Type: application/json; charset=utf-8" \
             -X POST "https://api.indexnow.org/indexnow" \
-            --data "$(jq -n --arg host 'e-commerce-bhs.vercel.app' --arg key "$INDEXNOW_KEY" --arg keyLocation "https://e-commerce-bhs.vercel.app/$INDEXNOW_KEY.txt" --argjson urls '["https://e-commerce-bhs.vercel.app/","https://e-commerce-bhs.vercel.app/exponair","https://e-commerce-bhs.vercel.app/storefronts"]' '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urls}')"
+            --data "$(jq -n --arg host 'e-commerce-bhs.vercel.app' --arg key "$INDEXNOW_KEY" --arg keyLocation "https://e-commerce-bhs.vercel.app/$INDEXNOW_KEY.txt" --argjson urls '[
+              "https://e-commerce-bhs.vercel.app/",
+              "https://e-commerce-bhs.vercel.app/exponair",
+              "https://e-commerce-bhs.vercel.app/exponair/services",
+              "https://e-commerce-bhs.vercel.app/exponair/packages",
+              "https://e-commerce-bhs.vercel.app/exponair/gallery",
+              "https://e-commerce-bhs.vercel.app/exponair/faqs",
+              "https://e-commerce-bhs.vercel.app/exponair/booking",
+              "https://e-commerce-bhs.vercel.app/exponair/terms",
+              "https://e-commerce-bhs.vercel.app/exponair/reviews",
+              "https://e-commerce-bhs.vercel.app/storefronts"
+            ]' '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urls}')"
