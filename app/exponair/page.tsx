@@ -6,9 +6,15 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://e-commerce-bhs.vercel.app"),
-  title: "Exponair Events Management Limited | Event Planners, Kiddies' Parties & Styling in Lagos",
-  description: "Passionately bringing events to life. Exponair plans kiddies' parties, adult celebrations, weddings, corporate events, event styling and rentals across Lagos, Nigeria.",
+  title: "Event Planners in Lagos | Exponair Events Management Limited",
+  description: "Looking for event planners in Lagos? Exponair plans kids' parties, children's birthdays, weddings, corporate events and beautiful celebrations across Lagos, Nigeria.",
   keywords: [
+    "event planners in Lagos",
+    "kids event planners in Lagos",
+    "children's party planners Lagos",
+    "kiddies event planning",
+    "birthday party planners in Lagos",
+    "event planners in Nigeria",
     "kiddies party planners in Lagos",
     "children's birthday decoration Lagos",
     "luxury kiddies birthday celebrations",
@@ -21,27 +27,27 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://e-commerce-bhs.vercel.app/exponair" },
   openGraph: {
     siteName: "Exponair Events Management Limited",
-    title: "Exponair Events | Passionately Bringing Events to Life",
-    description: "Kiddies' parties, social celebrations, weddings, corporate events and event rentals in Lagos.",
+    title: "Event Planners in Lagos | Exponair Events",
+    description: "Kiddies' parties, children's birthdays, social celebrations, weddings, corporate events and event rentals in Lagos, Nigeria.",
     url: "https://e-commerce-bhs.vercel.app/exponair",
     type: "website",
     locale: "en_NG",
     images: [{
-      url: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image?v=20261114-2",
-      secureUrl: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image?v=20261114-2",
+      url: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image",
+      secureUrl: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image",
       width: 1200,
       height: 630,
       type: "image/png",
-      alt: "Exponair Events Management Limited logo and brand identity",
+      alt: "Exponair Events Management Limited — event planning in Lagos",
     }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Exponair Events | Passionately Bringing Events to Life",
+    title: "Event Planners in Lagos | Exponair Events",
     description: "Kiddies' parties, social celebrations, weddings, corporate events and event rentals in Lagos.",
     images: [{
-      url: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image?v=20261114-2",
-      alt: "Exponair Events Management Limited logo and brand identity",
+      url: "https://e-commerce-bhs.vercel.app/exponair/opengraph-image",
+      alt: "Exponair Events Management Limited",
     }],
   },
 };
@@ -63,19 +69,26 @@ export default async function ExponairPage() {
   }
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     "@id": "https://e-commerce-bhs.vercel.app/exponair#business",
     "name": "Exponair Events Management Limited",
     "url": "https://e-commerce-bhs.vercel.app/exponair",
-    "description": "Event planning and management in Lagos, Nigeria, including kiddies' parties, children's birthday celebrations, adult celebrations, weddings, corporate events, event styling and rentals.",
+    "telephone": "+2348023387671",
+    "description": "Professional event planning and management in Lagos, Nigeria, including kiddies' parties, children's birthday celebrations, adult celebrations, weddings, corporate events, event styling and rentals.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lagos",
+      "addressCountry": "NG"
+    },
     "areaServed": [
       { "@type": "City", "name": "Lagos" },
       { "@type": "Country", "name": "Nigeria" }
     ],
     "knowsAbout": [
-      "Event planning in Lagos",
-      "Kiddies party planning",
-      "Children's birthday parties",
+      "Event planners in Lagos",
+      "Kids event planners in Lagos",
+      "Children's party planning",
+      "Kiddies event planning",
       "Birthday party planning",
       "Wedding planning",
       "Corporate event planning",
